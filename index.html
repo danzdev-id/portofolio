@@ -159,12 +159,12 @@
             </div>
         </div>
         <!-- Mobile Menu Panel -->
-        <div id="mobile-menu" class="md:hidden hidden glass absolute w-full border-t border-white/10">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#beranda" class="block px-3 py-2 text-base font-medium hover:text-primary">Beranda</a>
-                <a href="#tentang" class="block px-3 py-2 text-base font-medium hover:text-primary">Tentang</a>
-                <a href="#proyek" class="block px-3 py-2 text-base font-medium hover:text-primary">Proyek</a>
-                <a href="#kontak" class="block px-3 py-2 text-base font-medium text-primary">Hubungi Saya</a>
+        <div id="mobile-menu" class="md:hidden hidden absolute top-20 left-0 w-full bg-[#0f172a]/95 backdrop-blur-xl border-b border-white/10 shadow-2xl">
+            <div class="px-4 pt-4 pb-6 space-y-3 text-center">
+                <a href="#beranda" class="mobile-link block px-3 py-3 text-base font-medium text-gray-300 hover:text-primary hover:bg-white/5 rounded-lg transition-colors">Beranda</a>
+                <a href="#tentang" class="mobile-link block px-3 py-3 text-base font-medium text-gray-300 hover:text-primary hover:bg-white/5 rounded-lg transition-colors">Tentang</a>
+                <a href="#proyek" class="mobile-link block px-3 py-3 text-base font-medium text-gray-300 hover:text-primary hover:bg-white/5 rounded-lg transition-colors">Proyek</a>
+                <a href="#kontak" class="mobile-link block px-4 py-3 mt-4 text-base font-semibold bg-primary/20 text-primary border border-primary rounded-full hover:bg-primary hover:text-dark transition-all">Hubungi Saya</a>
             </div>
         </div>
     </nav>
@@ -515,9 +515,17 @@
         // Menu Mobile Toggle
         const mobileBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
         
         mobileBtn.addEventListener('click', () => {
             mobileMenu.classList.toggle('hidden');
+        });
+
+        // Menutup menu mobile otomatis saat link diklik
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
         });
 
         // Navbar Scroll Effect (Tambahkan background gelap saat discroll)
